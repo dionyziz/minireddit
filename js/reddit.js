@@ -22,6 +22,7 @@ var Reddit = {
         }
         this.subreddits = subreddits;
         this.items = [];
+        this.itemsDict = {};
         this.currentID = 0;
         this.limit = 25;
 
@@ -33,7 +34,6 @@ var Reddit = {
 Reddit.Channel.prototype = {
     constructor: Reddit.Channel,
     items: [],
-    itemsDict: {},
     getCurrent: function(callback) {
         var self = this;
 
@@ -78,6 +78,7 @@ Reddit.Channel.prototype = {
                     console.log('Skipping already loaded item', item.name);
                     return false;
                 }
+                self.itemsDict[item.name] = true;
                 return true;
             });
             self.items.push.apply(self.items, feed.data.children);
@@ -87,7 +88,6 @@ Reddit.Channel.prototype = {
             for (var i = 0; i < feed.data.children.length; ++i) {
                 var item = feed.data.children[i];
                 self.onnewitemavailable(item);
-                self.itemsDict[item.name] = true;
             }
 
             if (prevlength == newlength) {
