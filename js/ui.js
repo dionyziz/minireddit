@@ -66,6 +66,13 @@ $('#settings').click(function(e) {
 });
 
 $('#img').click(next);
+$('#previous-image').click(function() {
+    // At the first post prev() would otherwise call next() via stopMotion.
+    if (channel.currentID > 0) {
+        prev();
+    }
+});
+$('#next-image').click(next);
 
 if (localStorage.instructions == 'read') {
     $('.instructions').hide();
