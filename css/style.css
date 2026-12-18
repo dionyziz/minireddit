@@ -87,3 +87,23 @@ a img {
 #oldimg {
     pointer-events: none;
 }
+
+@media (max-width: 840px), (pointer: coarse) {
+    h2.title {
+        font-size: 18px;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+    }
+    #loading {
+        width: 100%;
+        margin-left: 0;
+        left: 0;
+    }
+    #img, #oldimg {
+        /* Override the renderer's inline pixel offset, stale after rotation. */
+        left: 0 !important;
+        right: 0;
+        max-width: min(800px, 100% - 20px);
+        height: auto;
+    }
+}

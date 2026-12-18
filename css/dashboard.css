@@ -117,3 +117,21 @@
     text-shadow: none;
     vertical-align: top;
 }
+
+@media (max-width: 1060px) {
+    .dashboard {
+        overflow-y: auto;
+    }
+    .dashboard .subreddits {
+        width: auto;
+        padding: 20px 0;
+    }
+    .dashboard ol {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .dashboard li {
+        margin-bottom: 20px;
+    }
+}

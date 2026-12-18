@@ -13,6 +13,7 @@
 <html>
     <head>
         <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>/r/<?php
         echo $subreddit;
         ?> - MiniReddit</title>
@@ -52,14 +53,18 @@
             <div class='instructions'>
                 Press <span>j</span> to go to the next image.
             </div>
+            <nav class='image-nav' aria-label='Image navigation'>
+                <button type='button' id='previous-image'>Previous</button>
+                <button type='button' id='next-image'>Next</button>
+            </nav>
             <ul class='info'>
-                <li><a href='' id='settings'>
+                <li><a href='' id='settings' aria-label='Choose a subreddit'>
                     <span></span>
                     <span></span>
                     <span></span>
                     <span></span>
                 </a></li>
-                <li><a href='' id='reddit' target='_blank'>
+                <li><a href='' id='reddit' aria-label='Open on Reddit' target='_blank'>
                     <span class='circle'></span>
                     <span class='arrow'></span>
                     <span class='head'></span>
