@@ -22,6 +22,7 @@ var Reddit = {
         }
         this.subreddits = subreddits;
         this.items = [];
+        this.itemsDict = {};
         this.currentID = 0;
         this.limit = 25;
 
@@ -32,8 +33,6 @@ var Reddit = {
 
 Reddit.Channel.prototype = {
     constructor: Reddit.Channel,
-    items: [],
-    itemsDict: {},
     getCurrent: function(callback) {
         var self = this;
 
@@ -47,6 +46,7 @@ Reddit.Channel.prototype = {
         }, this.onerror);
     },
     downloadNextPage: function(ondone, onerror) {
+        var startLength = this.items.length;
         var after;
         var self = this;
 
@@ -61,7 +61,10 @@ Reddit.Channel.prototype = {
             after: after,
             limit: this.limit
         }, function(feed) {
-            var prevlength = self.items.length;
+            // Another request for this page may have finished first.
+            if (self.items.length !== startLength) {
+                return;
+            }
 
             if (feed == null) {
                 Render.invalid();
@@ -90,7 +93,7 @@ Reddit.Channel.prototype = {
                 self.itemsDict[item.name] = true;
             }
 
-            if (prevlength == newlength) {
+            if (startLength == newlength) {
                 // we ran out of pages
                 console.log('End of subreddit.');
                 self.onerror();
