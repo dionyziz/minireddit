@@ -86,9 +86,9 @@ function process(post, force) {
         window.location.href += '#' + post.name;
     }
 
-    $('#img').error(function() {
+    $('#img')[0].onerror = function() {
         lastMotion();
-    });
+    };
 
     return Render.post(post);
 }
